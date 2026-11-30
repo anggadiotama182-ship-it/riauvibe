@@ -1038,11 +1038,12 @@
           const safeImg = sanitizeUrl(headerBanner.imageUrl);
           const headerSlot = document.getElementById('headerAdSlot');
           const link = sanitizeUrl(headerBanner.linkTujuan || headerBanner.url, 'https://wa.me/6281999472573');
+          const altTitle = headerBanner.judul || headerBanner.title || 'Iklan RiauVibe';
           if (headerSlot && safeImg) {
             headerSlot.innerHTML = `
               <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Advertisement • Sponsor</span>
               <a href="${escapeHTML(link)}" target="_blank" rel="noopener" class="block w-full max-w-3xl overflow-hidden rounded-xl shadow-sm hover:opacity-95 transition-opacity">
-                <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(headerBanner.judul || 'Iklan RiauVibe')}" class="w-full max-h-[110px] object-cover mx-auto" />
+                <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(altTitle)}" class="w-full max-h-[120px] object-contain mx-auto" />
               </a>
             `;
           }
@@ -1055,11 +1056,12 @@
           const safeImg = sanitizeUrl(sidebarBanner.imageUrl);
           const sidebarSlot = document.getElementById('sidebarAdSlot');
           const link = sanitizeUrl(sidebarBanner.linkTujuan || sidebarBanner.url, 'https://wa.me/6281999472573');
+          const altTitle = sidebarBanner.judul || sidebarBanner.title || 'Iklan Sidebar RiauVibe';
           if (sidebarSlot && safeImg) {
             sidebarSlot.innerHTML = `
               <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Advertisement • Iklan Sidebar</span>
               <a href="${escapeHTML(link)}" target="_blank" rel="noopener" class="block overflow-hidden rounded-xl shadow-sm hover:opacity-95 transition-opacity">
-                <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(sidebarBanner.judul || 'Iklan Sidebar RiauVibe')}" class="w-full h-auto object-cover mx-auto" />
+                <img src="${escapeHTML(safeImg)}" alt="${escapeHTML(altTitle)}" class="w-full h-auto object-cover mx-auto" />
               </a>
             `;
           }
@@ -1101,10 +1103,11 @@
           "banners": *[_type == "bannerIklan" && (!defined(aktif) || aktif == true)] | order(_createdAt desc){
             _id,
             judul,
+            title,
             posisi,
             linkTujuan,
             url,
-            "imageUrl": gambar.asset->url
+            "imageUrl": coalesce(gambar.asset->url, image.asset->url, bannerImage.asset->url, foto.asset->url)
           }
         }`);
 
@@ -1214,7 +1217,7 @@
           <div class="bg-slate-100 dark:bg-slate-800/70 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-center my-1">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1.5">Advertisement • Sponsor</span>
             <a href="${escapeHTML(safeInFeedLink)}" target="_blank" rel="noopener">
-              <img src="${escapeHTML(safeInFeedImg)}" alt="${escapeHTML(inFeedSanity.judul || 'Iklan RiauVibe')}" class="w-full max-h-[140px] object-cover rounded-xl mx-auto" />
+              <img src="${escapeHTML(safeInFeedImg)}" alt="${escapeHTML(inFeedSanity.judul || inFeedSanity.title || 'Iklan RiauVibe')}" class="w-full max-h-[140px] object-contain rounded-xl mx-auto" />
             </a>
           </div>
         ` : `
