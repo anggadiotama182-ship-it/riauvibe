@@ -1098,7 +1098,7 @@
             body,
             comments
           },
-          "banners": *[_type == "banneriklan" && (!defined(aktif) || aktif == true)] | order(_createdAt desc){
+          "banners": *[_type == "bannerIklan" && (!defined(aktif) || aktif == true)] | order(_createdAt desc){
             _id,
             judul,
             posisi,
